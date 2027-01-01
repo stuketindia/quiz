@@ -16,6 +16,8 @@ function drawCert(cv,o){cv.width=CW;cv.height=CH;const c=cv.getContext('2d'),I='
  F(400,26);c.fillText('Online quiz with 10 questions, not an official examination. stuket.in is a free search for jobs and internships in India.',L,1120)}
 const day=d=>{d=d?new Date(d):new Date();return d.getDate()+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]+' '+d.getFullYear()};
 const clean=(s,n)=>(s||'').replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+// names and colleges: letters of every script, no digits, so no phone number or prize can stand in a shared certificate
+const nameOf=s=>clean((s||'').replace(/[^\p{L}\p{M} .'’-]/gu,' '),50),orgOf=s=>clean((s||'').replace(/[^\p{L}\p{M} .,&()'’-]/gu,' '),70);
 async function certNo(slug,mail,name,score,date){const b=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(['stuket',slug,mail.toLowerCase(),name,score,date].join('|')))),A='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';let s='';for(let i=0;i<8;i++)s+=A[b[i]%32];return slug.slice(0,2).toUpperCase()+'-'+s.slice(0,4)+'-'+s.slice(4)}
 // one picture on an A4 page, written by hand so that no outside library is needed
 function toPdf(cv){const j=atob(cv.toDataURL('image/jpeg',.93).split(',')[1]),O=[];let s='%PDF-1.4\n';const add=t=>{O.push(s.length);s+=`${O.length} 0 obj\n${t}\nendobj\n`},d='q 842 0 0 595 0 0 cm /I Do Q';
