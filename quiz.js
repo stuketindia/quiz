@@ -3,7 +3,7 @@ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{retur
 // where the visitor comes from: the first code counts, it travels to the sign-in link
 let ref='';try{ref=localStorage.getItem('stuketquiz-ref')||''}catch{}const q=new URLSearchParams(location.search),now=(q.get('ref')||q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,24);if(now&&!ref){ref=now;try{localStorage.setItem('stuketquiz-ref',ref)}catch{}}
 const count=step=>{try{new Image().src='https://stuket.in/favicon.png?'+new URLSearchParams({quiz:D.slug,step,ref:ref||'direct',n:Math.random().toString(36).slice(2,9)})}catch{}};
-const signin='https://stuket.in/signin?'+new URLSearchParams({returnTo:D.go,utm_source:'quiz',utm_medium:'certificate',utm_campaign:D.slug+'_'+(ref||'direct')}),page=`https://stuketindia.github.io/quiz/${D.slug}/`;
+const signin='https://stuket.in/signin?'+new URLSearchParams({returnTo:D.go,utm_source:'quiz',utm_medium:'certificate',utm_campaign:D.slug+'_'+(ref||'direct')}),login='https://stuket.in/signin?'+new URLSearchParams({returnTo:D.go,utm_source:'quiz',utm_medium:'member',utm_campaign:D.slug+'_'+(ref||'direct')}),page=`https://stuketindia.github.io/quiz/${D.slug}/`;
 const show=id=>{for(const s of ['s-start','s-quiz','s-fail','s-pass','s-cert'])$(s).hidden=s!==id;$('rest').hidden=id==='s-quiz'||id==='s-pass';scrollTo(0,0)},name=()=>clean($('name').value||$('name2').value||S.name,50);
 const draw=(cv,x={})=>fontsReady.then(()=>drawCert($(cv),{title:D.title,name:name(),org:clean(S.org,70),date:S.date?day(S.date):'',...x}));
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -19,11 +19,12 @@ function answer(i,r){const ok=i===r;M[k]=ok?1:0;for(const b of $('opts').childre
  $('verdict').textContent=ok?'Right.':'Not this time.';$('because').textContent=D.items[L[k]][3];$('why').hidden=$('next').hidden=false;$('next').textContent=k<9?'Next question':'See my result';$('next').focus({preventScroll:true});const y=$('next').getBoundingClientRect().bottom+14-innerHeight;if(y>0)scrollBy({top:y,behavior:'smooth'})}
 $('next').onclick=()=>{k++;if(k<10){scrollTo(0,0);ask()}else done()};
 function done(){const n=M.reduce((a,b)=>a+b,0);S={...S,score:n,marks:M.slice(),date:new Date().toISOString()};if(n<NEED){save();count('fail');$('f-score').textContent=`${n} of 10 this time`;track($('f-track'),M).remove();show('s-fail');return}S.passed=1;save();count('pass');passed(true)}
-function passed(first){show('s-pass');$('p-score').textContent=`You passed with ${S.score} of 10`;$('name2').value=S.name||'';$('org').value=S.org||'';$('mail').value=S.mail||'';const wait='The number comes with your free account';
- if(first&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let n=0;const t=setInterval(()=>{n++;draw('c-pass',{score:S.score,marks:S.marks.map((m,i)=>i<n?m:null),wait});if(n>=10)clearInterval(t)},110)}else draw('c-pass',{score:S.score,marks:S.marks,wait});went()}
-function went(){const on=!!S.went;$('li1').className=on?'done':'';$('form').hidden=!on;$('have').hidden=on;$('back').hidden=!on}
-$('join').href=signin;$('join').onclick=()=>{S.went=Date.now();save();count('join');setTimeout(went,600)};$('have').onclick=()=>{S.went=1;save();went();$('name2').focus()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.went&&!S.no&&!$('s-pass').hidden)went()});addEventListener('pageshow',()=>{S=load();if(S.passed&&!S.no&&!$('s-pass').hidden)went()});
+function passed(first){show('s-pass');$('p-score').textContent=`You passed with ${S.score} of 10`;$('name2').value=S.name||'';$('org').value=S.org||'';$('mail').value=S.mail||'';back();const wait='The number comes with your free account';
+ if(first&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let n=0;const t=setInterval(()=>{n++;draw('c-pass',{score:S.score,marks:S.marks.map((m,i)=>i<n?m:null),wait});if(n>=10)clearInterval(t)},110)}else draw('c-pass',{score:S.score,marks:S.marks,wait})}
+function went(){const on=!!S.back;$('li1').className=on?'done':'';$('form').hidden=!on;$('have').hidden=on;$('back').hidden=!on;$('wait').hidden=on||!S.went}
+const back=()=>{if(S.went&&!S.back&&Date.now()-S.went>4000){S.back=1;save();count('back')}went()},leave=step=>()=>{S.went=Date.now();save();count(step);setTimeout(went,500);setTimeout(back,30000)};
+$('join').href=signin;$('have').href=login;$('join').onclick=leave('join');$('have').onclick=leave('member');
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!S.no&&!$('s-pass').hidden)back()});addEventListener('pageshow',()=>{S=load();if(S.passed&&!S.no&&!$('s-pass').hidden)back()});
 for(const [a,b] of [['name2','name'],['org','org']])$(a).oninput=()=>{S[b]=clean($(a).value,70);save();draw('c-pass',{score:S.score,marks:S.marks,wait:'The number comes with your free account'})};
 $('form').onsubmit=async e=>{e.preventDefault();const n=clean($('name2').value,50),m=$('mail').value.trim(),bad=!n?'Please type your name.':!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(m)?'Please type the mail address of your Stuket account.':'';$('err').textContent=bad;$('err').hidden=!bad;if(bad){(!n?$('name2'):$('mail')).focus();return}
  S.name=n;S.org=clean($('org').value,70);S.mail=m;S.no=await certNo(D.slug,m,n,S.score,S.date.slice(0,10));save();count('certificate');cert()};
