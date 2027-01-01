@@ -53,3 +53,5 @@ input{font:inherit;width:100%;min-height:52px;padding:10px 14px;border:2px solid
 footer{max-width:680px;margin:44px auto 30px;padding:18px;color:var(--grey);font-size:15px}
 @media(min-width:620px){.page{padding-top:28px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.hop{width:30px;height:30px;top:-2px}.track{gap:9px;padding-top:36px}.track i{border-radius:8px;font-size:20px}.start{max-width:340px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+html[lang=hi] *,[lang=hi],[lang=hi] *{letter-spacing:0!important}html[lang=hi] h1{line-height:1.28;font-size:clamp(28px,7.6vw,44px)}html[lang=hi] .q{line-height:1.45;font-size:21px}html[lang=hi] body{line-height:1.62}
