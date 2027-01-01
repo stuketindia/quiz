@@ -1,0 +1,2 @@
+// start page: remembers the code of the link, so that the quiz opened from here counts for the same channel
+(()=>{const q=new URLSearchParams(location.search),c=(q.get('ref')||q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,24);let r='';try{r=localStorage.getItem('stuketquiz-ref')||'';if(c&&!r){r=c;localStorage.setItem('stuketquiz-ref',c)}}catch{}try{new Image().src=`https://stuket.in/api/v1/quiz-steps/home/open/${r||c||'direct'}?n=${Math.random().toString(36).slice(2,9)}`}catch{}})();
