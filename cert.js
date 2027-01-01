@@ -3,6 +3,7 @@ const CW=1754,CH=1240,MARK=new Image();MARK.src='../mark.png';
 const fontsReady=Promise.all([document.fonts.load('700 100px Inter'),document.fonts.load('600 40px Inter'),document.fonts.load('400 40px Inter'),MARK.decode().catch(()=>{})]).catch(()=>{});
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function fit(c,t,w,px,min,wt){for(;px>min;px-=4){c.font=`${wt} ${px}px Inter, system-ui, sans-serif`;if(c.measureText(t).width<=w)break}c.font=`${wt} ${px}px Inter, system-ui, sans-serif`}
+let QRC=null; // squares of the QR code to this quiz, and its address in words
 function drawCert(cv,o){cv.width=CW;cv.height=CH;const c=cv.getContext('2d'),I='#111',B='#2b5fd0',G='#565b66',L=132,F=(w,p)=>{c.font=`${w} ${p}px Inter, system-ui, sans-serif`};
  c.fillStyle='#fff';c.fillRect(0,0,CW,CH);c.lineWidth=10;c.strokeStyle=I;rr(c,40,40,CW-80,CH-80,58);c.stroke();
  if(MARK.naturalWidth)c.drawImage(MARK,L-6,112,112,112);c.fillStyle=I;c.textBaseline='alphabetic';F(700,60);try{c.letterSpacing='-1.5px'}catch{}c.fillText('Stuket',L+126,189);
@@ -13,7 +14,8 @@ function drawCert(cv,o){cv.width=CW;cv.height=CH;const c=cv.getContext('2d'),I='
  const S=116,g=(CW-2*L-10*S)/9,y=714;for(let i=0;i<10;i++){const x=L+i*(S+g),m=o.marks?o.marks[i]:null;rr(c,x+4,y+4,S-8,S-8,16);if(m===1){c.fillStyle=B;c.fill();c.strokeStyle='#fff';c.lineWidth=11;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(x+36,y+60);c.lineTo(x+52,y+77);c.lineTo(x+82,y+42);c.stroke()}else{c.strokeStyle=I;c.lineWidth=6;c.stroke()}}
  c.fillStyle=I;F(600,36);c.fillText(o.date||'',L,968);F(400,32);c.fillStyle=G;c.fillText(o.no?`No. ${o.no}`:(o.wait||''),L,1014);
  c.textAlign='right';c.fillStyle=I;F(600,36);c.fillText('Subham Agrawal',CW-L,968);c.fillStyle=G;F(400,32);c.fillText('Founder, Stuket',CW-L,1014);c.textAlign='left';
- F(400,26);c.fillText('Online quiz with 10 questions, not an official examination. stuket.in is a free search for jobs and internships in India.',L,1120)}
+ if(QRC){const [n,h]=QRC.q.split(':'),N=+n,m=Math.floor(168/N),x0=612,y0=Math.round(898+(168-m*N)/2);c.fillStyle=I;for(let k=0;k<N*N;k++)if(parseInt(h[k>>2],16)>>(3-k%4)&1)c.fillRect(x0+k%N*m,y0+Math.floor(k/N)*m,m,m);const x1=x0+m*N+26;F(600,30);c.fillText('Take the same quiz',x1,968);c.fillStyle=G;fit(c,QRC.u,1300-x1,28,18,400);c.fillText(QRC.u,x1,1012)}
+ c.fillStyle=G;F(400,26);c.fillText('Online quiz with 10 questions, not an official examination. stuket.in is a free search for jobs and internships in India.',L,1120)}
 const day=d=>{d=d?new Date(d):new Date();return d.getDate()+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]+' '+d.getFullYear()};
 const clean=(s,n)=>(s||'').replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 // names and colleges: letters of every script, no digits, so no phone number or prize can stand in a shared certificate
