@@ -1,0 +1,2 @@
+// question pages: remembers the code of the link for the quiz behind the button, and counts the visit without a name
+(()=>{const q=new URLSearchParams(location.search),c=(q.get('ref')||q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,24),s=document.body.dataset.quiz;let r='';try{r=localStorage.getItem('stuketquiz-ref')||'';if(!r){r=c||'qa';localStorage.setItem('stuketquiz-ref',r)}}catch{}try{new Image().src=`https://stuket.in/api/v1/quiz-steps/qa-${s}/open/${c||'direct'}?n=${Math.random().toString(36).slice(2,9)}`}catch{}})();
