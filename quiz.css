@@ -55,4 +55,5 @@ footer{max-width:680px;margin:44px auto 30px;padding:18px;color:var(--grey);font
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 html[lang=hi] *,[lang=hi],[lang=hi] *{letter-spacing:0!important}html[lang=hi] h1{line-height:1.28;font-size:clamp(28px,7.6vw,44px)}html[lang=hi] .q{line-height:1.45;font-size:21px}html[lang=hi] body{line-height:1.62}
-.lang{float:right;margin-top:7px;font-size:16px;font-weight:600;color:#2b5fd0;text-decoration:underline;text-underline-offset:3px}
+html[lang=bn] *,[lang=bn],[lang=bn] *{letter-spacing:0!important}html[lang=bn] h1{line-height:1.28;font-size:clamp(28px,7.6vw,44px)}html[lang=bn] .q{line-height:1.45;font-size:21px}html[lang=bn] body{line-height:1.62}
+.lang{float:right;margin-left:16px;margin-top:7px;font-size:16px;font-weight:600;color:#2b5fd0;text-decoration:underline;text-underline-offset:3px}
