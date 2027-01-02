@@ -50,6 +50,11 @@ input{font:inherit;width:100%;min-height:52px;padding:10px 14px;border:2px solid
 .list a{display:block;padding:15px 0;color:var(--ink);text-decoration:none;font-weight:600;font-size:19px;letter-spacing:-.015em}
 .list a span{display:block;font-weight:400;font-size:16px;letter-spacing:0;color:var(--grey)}
 .list a:hover{color:var(--blue)}
+/* organise a quiz for your class */
+.org{border:2px solid var(--ink);border-radius:20px;padding:20px 18px 8px;margin:6px 0 24px}
+.org .track{padding-top:0;margin:16px 0 10px}.track.three{grid-template-columns:repeat(3,44px);gap:9px}
+.track.three i{border-radius:8px;font-size:20px}
+textarea{font:inherit;display:block;width:100%;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);margin-bottom:10px;resize:vertical}
 footer{max-width:680px;margin:44px auto 30px;padding:18px;color:var(--grey);font-size:15px}
 @media(min-width:620px){.page{padding-top:28px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.hop{width:30px;height:30px;top:-2px}.track{gap:9px;padding-top:36px}.track i{border-radius:8px;font-size:20px}.start{max-width:340px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
